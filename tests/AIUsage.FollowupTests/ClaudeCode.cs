@@ -81,6 +81,14 @@ internal static partial class Program
             Equal(0.096m, Cost("gpt-6.2-astra", new Tokens(1_000, 0, 1_000, 0, 2_000), "fast"));  // fast mode 2x
             Equal(1.215m, Cost("gpt-6.2-sol", new Tokens(300_000, 0, 1_000, 0, 301_000)));        // >272K: 300K×$4 + 1K×$15
         });
+        Test("Codex: gpt-6.3-astra list price, cache, fast mode and the 272K tier", () =>
+        {
+            decimal? Cost(Tokens t, string tier = "default") => ClaudePrices.Cost(new UsageEvent(At, "gpt-6.3-astra", t, tier));
+            Equal(0.048m, Cost(new Tokens(1_000, 0, 1_000, 0, 2_000)));                // 1K×$8 + 1K×$40
+            Equal(0.002m, Cost(new Tokens(5_000, 5_000, 0, 0, 5_000)));                // 5K cached × $0.40
+            Equal(0.096m, Cost(new Tokens(1_000, 0, 1_000, 0, 2_000), "priority"));    // priority = fast, 2x
+            Equal(4.86m, Cost(new Tokens(300_000, 0, 1_000, 0, 301_000)));             // >272K: 300K×$16 + 1K×$60
+        });
         Test("Claude: replayed requests are counted once", () =>
         {
             using var t = new ClaudeHome();

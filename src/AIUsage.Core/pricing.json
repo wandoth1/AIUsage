@@ -1,4 +1,13 @@
 {
+  "gpt-6.3-astra": {
+    "Input": 8,
+    "Cached": 0.4,
+    "Output": 40,
+    "CacheWriteMultiplier": 1.25,
+    "LongThreshold": 272000,
+    "FastMultiplier": 2,
+    "Source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra ; verified 2026-12-12"
+  },
   "gpt-6.2-sol": {
     "Input": 2,
     "Cached": 0.1,

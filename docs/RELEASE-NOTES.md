@@ -1,8 +1,18 @@
-# AIUsage 1.6.5 for Windows — GPT-6.2 prices
+# AIUsage 1.6.6 for Windows — GPT-6.3 Astra price
 
 Independent AIUsage versioning; MIT attribution to OpenUsage is preserved. The exclusively local design is unchanged.
 
 ## Prices
+
+- **gpt-6.3-astra** (https://developers.openai.com/api/docs/models/gpt-6.3-astra, checked 2026-12-12): $8 input, $0.40 cached input, $40 output per million tokens; cache writes 1.25x input; above 272,000 prompt tokens input and cache cost 2x and output 1.5x for the whole request; fast mode (OpenAI renamed priority processing to fast mode) 2x. Same rates as GPT-6.2 Astra.
+
+Use `AIUsage-1.6.6-win-x64.zip` or `AIUsage-1.6.6-win-arm64.zip`; update the Claude Code status line path if it points to an older folder.
+
+## Included from 1.6.5: GPT-6.2 prices
+
+Independent AIUsage versioning; MIT attribution to OpenUsage is preserved. The exclusively local design is unchanged.
+
+### Prices
 
 - **gpt-6.2-sol** (https://developers.openai.com/api/docs/models/gpt-6.2-sol, checked 2026-11-17): $2 input, $0.10 cached input, $10 output per million tokens.
 - **gpt-6.2-astra** (https://developers.openai.com/api/docs/models/gpt-6.2-astra, checked 2026-11-17): $8 input, $0.40 cached input, $40 output per million tokens.
