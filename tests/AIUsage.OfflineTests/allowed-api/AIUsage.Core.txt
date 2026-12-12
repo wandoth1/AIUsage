@@ -50,6 +50,7 @@ T System.DateTimeOffset
 T System.Decimal
 T System.Diagnostics.DebuggableAttribute
 T System.Diagnostics.DebuggableAttribute/DebuggingModes
+T System.Diagnostics.DebuggerDisplayAttribute
 T System.DllNotFoundException
 T System.Double
 T System.EntryPointNotFoundException
