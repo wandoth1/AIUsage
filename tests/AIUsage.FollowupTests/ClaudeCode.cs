@@ -27,6 +27,19 @@ internal static partial class Program
             Equal(0.10m, ClaudePrices.Cost(events[0])); Equal(0.11m, ClaudePrices.Cost(events[1]));
             Require(ClaudePrices.Quote(events[1]).Note.Length > 0, "US-only inference is not disclosed");
         });
+        Test("Claude: Opus 5.6 and Sonnet 5.6 list prices, cache, fast mode and no long-context premium", () =>
+        {
+            using var t = new ClaudeHome();
+            t.Write(@"projects\p\v56.jsonl", Claude("msg_o", "req_o", "claude-opus-5-6", 1000, 500, read: 10000, w5: 2000, w1: 3000) +
+                Claude("msg_p", "req_p", "claude-opus-5-6", 1000, 500, read: 10000, w5: 2000, w1: 3000, speed: "fast", geo: "us") +
+                Claude("msg_s", "req_s", "claude-sonnet-5-6", 1000, 500, read: 10000, w5: 2000, w1: 3000));
+            var events = t.Scan().Events;
+            Equal(0.05m, ClaudePrices.Cost(events[0]));    // 1K×$4 + 10K×$0.20 + 2K×$5 + 3K×$8 + 500×$20
+            Equal(0.11m, ClaudePrices.Cost(events[1]));    // fast 2x, US-only 1.1x
+            Equal(0.025m, ClaudePrices.Cost(events[2]));   // 1K×$2 + 10K×$0.10 + 2K×$2.50 + 3K×$4 + 500×$10
+            Equal(3.6m, ClaudePrices.Cost(new UsageEvent(At, "claude-opus-5-6", new Tokens(900_000, 0, 0, 0, 900_000))));
+            Equal(1.8m, ClaudePrices.Cost(new UsageEvent(At, "claude-sonnet-5-6", new Tokens(900_000, 0, 0, 0, 900_000))));
+        });
         Test("Claude: legacy aggregate cache writes count as 5-minute writes; dated ids resolve", () =>
         {
             using var t = new ClaudeHome();

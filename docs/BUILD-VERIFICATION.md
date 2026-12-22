@@ -1,4 +1,4 @@
-# Build and verification — 1.6.6
+# Build and verification — 1.6.7
 
 ## Requirements
 

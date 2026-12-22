@@ -170,6 +170,16 @@
     "Source": "https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-10-08",
     "TierRulesVerified": false
   },
+  "claude-opus-5-6": {
+    "Input": 4,
+    "Cached": 0.2,
+    "Output": 20,
+    "CacheWriteMultiplier": 1.25,
+    "CacheWrite1hMultiplier": 2,
+    "LongThreshold": 0,
+    "FastMultiplier": 2,
+    "Source": "https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-12-22"
+  },
   "claude-opus-5-5": {
     "Input": 4,
     "Cached": 0.2,
@@ -252,6 +262,17 @@
     "LongThreshold": 0,
     "FastMultiplier": 1,
     "Source": "https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-10-08",
+    "TierRulesVerified": false
+  },
+  "claude-sonnet-5-6": {
+    "Input": 2,
+    "Cached": 0.1,
+    "Output": 10,
+    "CacheWriteMultiplier": 1.25,
+    "CacheWrite1hMultiplier": 2,
+    "LongThreshold": 0,
+    "FastMultiplier": 1,
+    "Source": "https://platform.claude.com/docs/en/about-claude/pricing ; verified 2026-12-22",
     "TierRulesVerified": false
   },
   "claude-sonnet-5-5": {

@@ -1,8 +1,22 @@
-# AIUsage 1.6.6 for Windows — GPT-6.3 Astra price
+# AIUsage 1.6.7 for Windows — Claude Opus 5.6 and Sonnet 5.6 prices
 
 Independent AIUsage versioning; MIT attribution to OpenUsage is preserved. The exclusively local design is unchanged.
 
 ## Prices
+
+Source: https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22.
+
+- **claude-opus-5-6**: $4 input, $0.20 cache read, $20 output per million tokens; fast mode 2x ($8 / $40).
+- **claude-sonnet-5-6**: $2 input, $0.10 cache read, $10 output per million tokens. Anthropic lists no fast mode for it.
+- Both: cache writes 1.25x input (5 minutes) and 2x (1 hour); no long-context premium; US-only inference 1.1x. Same rates as Opus 5.5 and Sonnet 5.5.
+
+Use `AIUsage-1.6.7-win-x64.zip` or `AIUsage-1.6.7-win-arm64.zip`; update the Claude Code status line path if it points to an older folder.
+
+## Included from 1.6.6: GPT-6.3 Astra price
+
+Independent AIUsage versioning; MIT attribution to OpenUsage is preserved. The exclusively local design is unchanged.
+
+### Prices
 
 - **gpt-6.3-astra** (https://developers.openai.com/api/docs/models/gpt-6.3-astra, checked 2026-12-12): $8 input, $0.40 cached input, $40 output per million tokens; cache writes 1.25x input; above 272,000 prompt tokens input and cache cost 2x and output 1.5x for the whole request; fast mode (OpenAI renamed priority processing to fast mode) 2x. Same rates as GPT-6.2 Astra.
 
